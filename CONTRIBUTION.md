@@ -11,7 +11,7 @@ The commit history shows both accounts: partner 1 built and ran the game, and pa
 ## How partner 2 reproduces the audit
 
 ```bash
-git clone <repository URL> && cd catch-the-fake
+git clone https://github.com/greenlivnat/HW4.git && cd HW4
 pip install -r requirements.txt
 python tools/verify_all.py liat
 git add verification/liat.md && git commit -m "Independent audit of all 6 turns (liat)" && git push
