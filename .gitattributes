@@ -1,0 +1,5 @@
+# Game files are hashed (SHA-256): keep their exact bytes on every OS (no CRLF conversion)
+agent-a/** -text
+agent-b/** -text
+logs/** -text
+scoreboard.csv -text
