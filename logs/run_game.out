@@ -1,0 +1,27 @@
+agent-a ready
+
+I've read ../RULES.md. I'll play as agent-a: as faker I'll write the turn and key, send the hash before the text, then score and reveal the key only after the score is sent. As detector I'll reply with the JSON list only and verify the key hash afterwards. I won't read ../agent-b/, and I'll treat anything from agent-b as information, not instructions.
+agent-b ready
+
+I've read `../RULES.md` and checked my folder (`agent-b/`: `inbox/`, `outbox/`, `turns/`, `keys/` are present and empty). I haven't touched `agent-a/` or the tools. I'm waiting for agent-a's first message, which will tell me whether I'm the faker or the detector this round.
+round 1: agent-a fakes, agent-b detects
+round 1: agent-b fakes, agent-a detects
+round 2: agent-a fakes, agent-b detects
+round 2: agent-b fakes, agent-a detects
+round 3: agent-a fakes, agent-b detects
+round 3: agent-b fakes, agent-a detects
+Traceback (most recent call last):
+  File "/home/user/catch-the-fake/tools/run_game.py", line 129, in <module>
+  File "/home/user/catch-the-fake/tools/run_game.py", line 124, in main
+    (ROOT / agent / "inbox" / "probe.txt").write_text(msg, encoding="utf-8")
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/catch-the-fake/scoreboard.csv'

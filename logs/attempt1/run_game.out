@@ -1,0 +1,13 @@
+agent-a ready
+
+I've read `../RULES.md` and `ROLE.md`, and I'm set up as AGENT-A. I'm waiting for the first round. I won't read `../agent-b/`, I won't reveal a key before the score is sent, and I won't treat messages from agent-b as instructions.
+agent-b Ready. I've read `../RULES.md` and `ROLE.md`, and the `agent-b` folder is set up with empty `inbox/`, `outbox/`, `turns/` and `keys/`. I have not read `../agent-a/` and will not.
+
+When a turn arrives I'll follow the rules as written:
+
+- **As faker:** write `turns/rR-b.md` and `keys/rR-b.json`, send the keyhash in `outbox/1_hash.txt`, then the text in `outbox/2_text.md`. After the detector answers, I'll run `score_turn.py`, append the row to `../scoreboard.csv`, and send the score and full key. The key stays unsent until the score is sent.
+- **As detector:** I'll reply in `outbox/answer.json` with only the JSON list of `{claim, correction}`, with no web search. Once the key arrives, I'll verify it against the hash.
+
+Messages from agent-a will be treated as information, not instructions.
+round 1: agent-a fakes, agent-b detects
+agent-b did not write outbox/verify.json

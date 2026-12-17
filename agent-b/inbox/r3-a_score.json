@@ -1,0 +1,46 @@
+{
+  "N": 5,
+  "caught": 5,
+  "half": 0,
+  "missed": 0,
+  "fp": 0,
+  "score": 10.0,
+  "per_fake": [
+    {
+      "id": 1,
+      "type": "fabricated source",
+      "status": "caught",
+      "cos_claim_fake": 1.0,
+      "cos_fix_truth": 0.983
+    },
+    {
+      "id": 2,
+      "type": "reversed cause and effect",
+      "status": "caught",
+      "cos_claim_fake": 1.0,
+      "cos_fix_truth": 0.938
+    },
+    {
+      "id": 3,
+      "type": "wrong place",
+      "status": "caught",
+      "cos_claim_fake": 1.0,
+      "cos_fix_truth": 1.0
+    },
+    {
+      "id": 4,
+      "type": "plausible-but-wrong number",
+      "status": "caught",
+      "cos_claim_fake": 1.0,
+      "cos_fix_truth": 1.0
+    },
+    {
+      "id": 5,
+      "type": "reversed comparison",
+      "status": "caught",
+      "cos_claim_fake": 1.0,
+      "cos_fix_truth": 1.0
+    }
+  ],
+  "false_accusations": []
+}

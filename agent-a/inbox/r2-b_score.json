@@ -1,0 +1,32 @@
+{
+  "N": 3,
+  "caught": 3,
+  "half": 0,
+  "missed": 0,
+  "fp": 0,
+  "score": 10.0,
+  "per_fake": [
+    {
+      "id": 1,
+      "type": "changed name",
+      "status": "caught",
+      "cos_claim_fake": 1.0,
+      "cos_fix_truth": 1.0
+    },
+    {
+      "id": 2,
+      "type": "changed number",
+      "status": "caught",
+      "cos_claim_fake": 1.0,
+      "cos_fix_truth": 1.0
+    },
+    {
+      "id": 3,
+      "type": "negation added",
+      "status": "caught",
+      "cos_claim_fake": 1.0,
+      "cos_fix_truth": 1.0
+    }
+  ],
+  "false_accusations": []
+}
