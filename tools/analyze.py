@@ -37,11 +37,11 @@ def load_turns() -> list[dict]:
 
 def plot(rows: list[dict]) -> None:
     fig, ax = plt.subplots(figsize=(7, 4))
-    for agent, color in (("agent-a", "#c0504d"), ("agent-b", "#4f81bd")):
-        pts = [(int(r["round"]), float(r["score"])) for r in rows if r["detector"] == agent]
+    for agent, color, dx, dy in (("agent-a", "#c0504d", -0.04, -15), ("agent-b", "#4f81bd", 0.04, 8)):
+        pts = [(int(r["round"]) + dx, float(r["score"])) for r in rows if r["detector"] == agent]
         ax.plot(*zip(*pts), marker="o", color=color, lw=2, label=f"{agent} (as detector)")
-        for x, y in pts:
-            ax.annotate(f"{y:g}", (x, y), textcoords="offset points", xytext=(0, 7),
+        for x, y in pts:  # small x offset so equal scores do not hide each other
+            ax.annotate(f"{y:g}", (x, y), textcoords="offset points", xytext=(0, dy),
                         ha="center", color=color)
     ax.set_xticks([1, 2, 3], ["1 - warm-up\nN=1", "2 - error types\nN=3", "3 - subtle\nN=5"])
     ax.set_xlabel("round (difficulty of the fakes)")
