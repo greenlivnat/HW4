@@ -18,6 +18,7 @@ A stricter judge (v2) cuts that to 31 and leaves the real scores unchanged. See 
 | Results table and the six turns (texts and keys) | [scoreboard.csv](scoreboard.csv), `agent-*/turns/`, `agent-*/keys/` |
 | Graph, tables, reflection | [debate.md](debate.md), [debate.png](debate.png) |
 | Explanation and screenshots | this README, [screenshots/](screenshots/) |
+| Prompt documentation | [PROMPTS.md](PROMPTS.md) |
 
 ## How the agents talk (Table 10: the "mailbox" option)
 
@@ -86,3 +87,4 @@ screenshots/
   In the second run, a deny rule blocked the `--append` command, because that command contains the opponent's name. The game itself ran fine, and after we fixed the rule the faker agents wrote the 6 rows themselves (`run_game.py --append-only`).
 * The agents used the Haiku model, to keep the cost low (46 agent calls, about $1.27 in total).
 * Work split and commits from both partners: [CONTRIBUTION.md](CONTRIBUTION.md).
+* Every prompt (ours to Claude Code, the role prompts, and all 44 notes sent to the agents): [PROMPTS.md](PROMPTS.md).
