@@ -3,3 +3,5 @@ agent-a/** -text
 agent-b/** -text
 logs/** -text
 scoreboard.csv -text
+judge-lab/*.csv text eol=lf
+judge-lab/*.json text eol=lf

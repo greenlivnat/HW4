@@ -1,0 +1,12 @@
+{
+  "python": "3.11.9",
+  "model": "minishlab/potion-base-8M",
+  "revision": "bf8b056651a2c21b8d2565580b8569da283cab23",
+  "fixtures_sha256": "abe747331a2bc371f25109bb4e478cbb07ecb496cb345e56492fe283c940eb1b",
+  "versions": {
+    "model2vec": "0.13.0",
+    "numpy": "2.4.6",
+    "matplotlib": "3.11.2",
+    "huggingface_hub": "2.8.0"
+  }
+}
