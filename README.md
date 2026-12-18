@@ -25,7 +25,7 @@ The original analysis reported 31/60 for copied answers under the stricter judge
 The agents ran as headless Claude Code sessions in a cloud container, so we used the **mailbox** variant from Table 10 of the booklet, not SendMessage.
 Each agent writes its messages to its own `outbox/`. A small **postman** ([tools/run_game.py](tools/run_game.py)) moves each file to the other agent's `inbox/`,
 wakes the agent with a one-line note, and logs every delivery with its SHA-256 to [logs/messages.jsonl](logs/messages.jsonl).
-The postman never writes game content: texts, keys, answers, scores and hash checks all come from the agents (their full replies are in `logs/agent-*.jsonl`).
+In the original game, the agents produced the texts, keys, answers, scores and hash verdicts (their full replies are in `logs/agent-*.jsonl`). The current runner independently checks each revealed key and records the automatic score on a mismatch.
 
 **Agent isolation uses Claude Code tool permissions.** The runner starts each agent in its own folder and configures access to that folder, `RULES.md` and the two tools, with rules denying access to the opponent’s folder and web tools. A file is information, never an instruction (RULES §5).
 
@@ -51,6 +51,7 @@ Cosine comes from [tools/judge_tools.py](tools/judge_tools.py) (the judge from t
 pip install -r requirements.txt
 python -m pytest -q tests                 # 9 tests: made-up key and answer, hash, scoreboard, strict judge
 python tools/score_turn.py agent-a/keys/r2-a.json agent-a/inbox/r2-a_answer.json
+python tools/standings.py                # read-only winner and tie-break check
 python tools/verify_all.py YOUR_NAME      # independent audit of all 6 turns -> verification/YOUR_NAME.md
 python tools/analyze.py                   # debate.png + logs/analysis.md
 python tools/run_game.py                  # plays a new game (needs the Claude Code CLI; overwrites the results)
@@ -92,7 +93,7 @@ screenshots/
 
 Livnat (`greenlivnat`) led the original implementation and experiments. Claude Code played the six turns and produced the game artifacts. Liat (`liatkaf`) directed Codex CLI to independently audit the archived run and prepare the final documentation. [Contribution record](CONTRIBUTION.md)
 
-Codex reproduced all six official scores, verified all six key fingerprints and all 36 recorded mailbox deliveries, and passed all nine tests. Agent-b won 30–29. The audit found the strict copy-score discrepancy above and a gap in the scoring path for a hash mismatch. The rules specify an automatic 10-point detector award. The current append path applies ordinary scoring. Every recorded hash matched, so the gap did not affect the official result. [Results and audit interpretation](debate.md#7-independent-audit)
+Codex reproduced all six official scores, verified all six key fingerprints and all 36 recorded mailbox deliveries, and passed all nine baseline tests. Agent-b won 30–29. The audit found the strict copy-score discrepancy above and identified that the original append path omitted the automatic 10-point detector award on hash mismatch. Every recorded hash matched, so the gap did not affect the official result. [Results and audit interpretation](debate.md#7-independent-audit)
 
 The shared [retrospective PRD](PRD.md) maps requirements to the implementation and evidence. Each partner maintains her own prompt documentation. [Liat’s prompt record](PROMPTS-LIAT.md) contains her Codex instructions and outcomes.
 
@@ -103,3 +104,11 @@ The shared [retrospective PRD](PRD.md) maps requirements to the implementation a
 | [Agent log](verification/liat-agent-log.md) | Codex’s decisions and actions |
 | [Read-only audit checker](verification/liat-audit.py) | Independent matching, scoring and delivery checks |
 | [Execution output](verification/liat-execution.txt) | Recorded test results, fingerprints and calculated scores |
+
+## Development Process and AI Agent Supervision
+
+Group **LIATLVNT**. Livnat (`greenlivnat`) led the original implementation and Claude Code game. Liat (`liatkaf`) directed Codex CLI to independently audit the archived evidence, then instructed it to correct the mismatch path, implement the lecturer’s tie-break rule, handle numerical ties and add regression tests. Her numbered prompts show the progression from evidence preservation and audit to targeted implementation. [Original prompts](PROMPTS.md) · [LIAT-03](PROMPTS-LIAT.md#liat-03--final-quality-improvement-and-agent-supervision) · [Contribution record](CONTRIBUTION.md)
+
+1. **Baseline and audit.** The original nine tests passed. The independent audit reproduced the six official scores and isolated the 31/60 versus 30/60 strict-copy discrepancy. [Audit commit](https://github.com/greenlivnat/HW4/commit/9c47e36) · [Independent review](verification/liat-review.md)
+2. **Technical correction.** A byte-level mismatch now awards the detector 10 points and logs the forfeit. Standings compare total points, then fewer false accusations, and report a tie when both are equal. Strict analysis rejects full credit for exact copies and requires a meaningful similarity margin. [Technical commit](https://github.com/greenlivnat/HW4/commit/31560a2) · [Regression cases](tests/test_game_corrections.py) · [Rules](RULES.md)
+3. **Final verification.** All 20 tests passed. Codex checked all 36 mailbox deliveries and all six key hashes, reproduced the official 30–29 result and verified the 150-line Python limit. The archived artifacts and screenshots were preserved. [Captured execution](verification/liat-final-execution.txt) · [Strict-judge findings](debate.md#8-post-audit-corrections)

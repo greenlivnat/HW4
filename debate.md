@@ -131,9 +131,24 @@ Liat directed Codex CLI to audit the saved game in commit `9c47e36`. All nine au
 
 The audit reproduced the copy score of 58/60 under v1. Under v2, both the independent checker and the production scorer awarded copies 30/60 in the audit environment. The original experiment in §6.2 reported 31/60. The difference is r3-a, where the archived analysis reports 6 and the audit reproduced 5. The unrounded fake–truth and fake–fake cosines tied for the reversal case in the audit environment. The earlier environment and intermediate values are unavailable. The real scores reproduced under both judges. [Independent review](verification/liat-review.md#copy-and-strict-judge-comparison)
 
-The rules give the detector 10 points on a key-hash mismatch. The runner flags a mismatch as an appeal, then appends an ordinary score. All six archived keys matched. Fisher’s exact test reproduced two-sided p = 1.0 for full catches. Fakes within a turn share a topic, author and judge, and topic changes alongside difficulty and fake count. This game gives limited evidence about detector ability or the effect of difficulty. [Statistical and implementation limitations](verification/liat-review.md#limitations-and-recommendations)
+The rules give the detector 10 points on a key-hash mismatch. At the time of the audit, the runner flagged a mismatch as an appeal and then appended an ordinary score. All six archived keys matched. Fisher’s exact test reproduced two-sided p = 1.0 for full catches. Fakes within a turn share a topic, author and judge, and topic changes alongside difficulty and fake count. This game gives limited evidence about detector ability or the effect of difficulty. [Statistical and implementation limitations](verification/liat-review.md#limitations-and-recommendations)
 
 For future runs, apply and test the mismatch award, record the exact dependency versions and model snapshot, test strict-judge ties and exact copies, and use source-backed human adjudication for disputed factual corrections. Repeated turns with balanced topics would improve the comparison.
+
+## 8. Post-audit corrections
+
+Liat directed Codex CLI to correct the mismatch award, add the lecturer’s tie-break rule and stabilize strict scoring. The runner now checks the revealed bytes independently and records a 10-point forfeit with a `hash-mismatch` appeal. Standings use decimal totals, followed by fewer false accusations, with a tie on equal values for both criteria. The original 30–29 decision still stands. [Technical commit](https://github.com/greenlivnat/HW4/commit/31560a2)
+
+In r3-a, production float32 cosine gave `1.0000001192092896` for both the exact copy versus truth and the exact copy versus itself. Recomputing the copy-versus-truth cosine in float64 gave approximately 1.0. The original environment and intermediate values remain unavailable, so the historical 31/60 cannot be attributed to a particular operation. The corrected strict judge rejects exact copies for full credit and requires the truth cosine to exceed the fake cosine by more than `1e-6`.
+
+| Read-only replay using the corrected code | Score |
+|---|---:|
+| Original answers, official v1 | 59/60 (agent-b 30, agent-a 29) |
+| Copy answers, official v1 judge | 58/60 |
+| Copy answers, strict judge with tolerance | 30/60 |
+| Original answers, strict judge with tolerance | 58/60 |
+
+The tolerant strict judge counts one extra half-credit case in r3-a versus the previous audit’s strict comparison. The real correction’s cosine advantage was only `5.960464477539063e-08`, inside the tolerance. The archived experiments and scores remain as reported above. All 20 tests passed and all six key commitments and 36 deliveries were rechecked from disk. [Final command output](verification/liat-final-execution.txt)
 
 ## Remember the four principles
 * **A model is a statistical guesser**: the agents "know" the same famous facts, so famous fakes are easy and the key's own truth can be wrong (the pilot).

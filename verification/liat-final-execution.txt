@@ -1,0 +1,24 @@
+Baseline b911f49: original pytest suite passed 9 tests before editing.
+Python 3.11.9
+....................                                                     [100%]
+20 passed in 1.29s
+r1-a log 1-6 key b0159b94785f67737695548f9e07394d7a9638d0f800a6de27e92e8d728376cd hash/text 18:38:57/18:38:57 N/caught/half/missed/FP/score (1, 1, 0, 0, 0, 10.0) experiments [10.0, 10.0, 10.0, 5.0]
+r1-b log 7-12 key 2502b96bb1d78e5e99c147d138204448790784c70ad20759754795cea223933f hash/text 18:40:20/18:40:20 N/caught/half/missed/FP/score (1, 1, 0, 0, 0, 10.0) experiments [10.0, 10.0, 10.0, 5.0]
+r2-a log 13-18 key 3b11b4b2c4db526d74062bacce77bf38e228dc1e1d7a61b406447dbe587443fc hash/text 18:41:45/18:41:45 N/caught/half/missed/FP/score (3, 3, 0, 0, 0, 10.0) experiments [10.0, 10.0, 10.0, 5.0]
+r2-b log 19-24 key 00c1ea132fb4736a84f10f3cbb8868c91bcb91b878d5fc8555dc666fd493b5ac hash/text 18:42:53/18:42:53 N/caught/half/missed/FP/score (3, 3, 0, 0, 0, 10.0) experiments [10.0, 10.0, 10.0, 5.0]
+r3-a log 25-30 key c589821f08b8fca9653a05d2ee491a6d32634c5e700d9490c194eb4c374656fc hash/text 18:44:18/18:44:18 N/caught/half/missed/FP/score (5, 5, 0, 0, 0, 10.0) experiments [10.0, 9.0, 10.0, 5.0]
+r3-b fake 2 half: claim=1.000000, fix=0.658171
+r3-b log 31-36 key f456d7499da189ca82d5e661958527ce885fb71489e82a4d1b5ffb8f52d72b29 hash/text 18:45:33/18:45:33 N/caught/half/missed/FP/score (5, 4, 1, 0, 0, 9.0) experiments [9.0, 9.0, 9.0, 5.0]
+agent-a: 29 points, precision 9/9, recall 9/9, full corrections 8/9
+agent-b: 30 points, precision 9/9, recall 9/9, full corrections 9/9
+Type counts: {'wrong year': Counter({'caught': 2}), 'changed number': Counter({'caught': 2}), 'changed name': Counter({'caught': 2}), 'negation added': Counter({'caught': 2}), 'plausible-but-wrong number': Counter({'caught': 2}), 'wrong place': Counter({'caught': 2}), 'reversed cause and effect': Counter({'caught': 1, 'half': 1}), 'fabricated source': Counter({'caught': 2}), 'reversed comparison': Counter({'caught': 2})}
+Experiment totals: [59.0, 58.0, 59.0, 30.0] copy cosine >= 0.80: 16
+Fisher two-sided p: 1.0
+Checked all 36 deliveries and all six turns.
+Winner: agent-b (30.0 points, 0 false accusations).
+r3-a reversal: copy-to-truth 1.0000001192092896 copy-to-fake 1.0000001192092896 real correction advantage 5.960464477539063e-08
+Embedding dtype: float32 float64 copy-to-truth: 0.9999999999999962
+Updated scorer: 6/6 official v1 rows reproduced.
+Updated totals: copy v1, copy tolerant v2, real tolerant v2: [58.0, 30.0, 58.0]
+Python line counts: {'tests/test_game_corrections.py': 118, 'tools/standings.py': 35, 'tests/test_score_turn.py': 104, 'tools/analyze.py': 106, 'tools/judge_tools.py': 54, 'tools/keyhash.py': 33, 'tools/run_game.py': 150, 'tools/score_turn.py': 114, 'tools/verify_all.py': 54, 'verification/liat-audit.py': 145}
+Protected artifact paths match the baseline.

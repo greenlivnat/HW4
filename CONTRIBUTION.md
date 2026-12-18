@@ -3,13 +3,15 @@
 | Partner | GitHub | Main work |
 |---|---|---|
 | Livnat | `greenlivnat` | Led the original implementation and experiments, including the rules, tools, tests, mailbox runner, analysis and original submission write-up. |
-| Liat | `liatkaf` | Set the scope and evidence safeguards for the independent audit, directed Codex CLI’s verification and critical review, and specified the final documentation, quality checks and publication. |
+| Liat | `liatkaf` | Set the audit scope and evidence safeguards, directed the independent verification and technical corrections, and specified the regression tests, final documentation and publication. |
 
 Both partners agreed on the rules, topics and reflection. The rules reserve appeal decisions for the human referee. The recorded game has no filed appeals. Liat authorized the scoped commits and publication under her GitHub identity.
 
 The two Claude Code sessions played the original game, generated the game content, scored the answers and verified the revealed keys. Under Liat’s direction, Codex CLI ran the audit tests, independently checked hashes and scores, investigated the strict-judge discrepancy, and prepared the audit and final documentation. [Original experiment](debate.md) · [Independent review](verification/liat-review.md) · [Agent log](verification/liat-agent-log.md) · [Execution output](verification/liat-execution.txt)
 
-Each partner maintains her own prompt documentation. [PROMPTS-LIAT.md](PROMPTS-LIAT.md) records Liat’s instructions to Codex CLI. Livnat maintains her individual prompt documentation separately. The [shared prompt record](PROMPTS.md) documents the original Claude Code build and game prompts.
+[PROMPTS-LIAT.md](PROMPTS-LIAT.md) records Liat’s actual instructions to Codex CLI. Livnat documented the original Claude Code build and game prompts in the [shared prompt record](PROMPTS.md).
+
+For the final pass, Liat relayed the lecturer’s tie-break rule and directed Codex to implement the mismatch award, resolve numerical near-ties and write regressions while preserving the original run. Codex edited the tools and tests, verified the archive again and captured the resulting test output. [LIAT-03](PROMPTS-LIAT.md#liat-03--final-quality-improvement-and-agent-supervision) · [Technical commit](https://github.com/greenlivnat/HW4/commit/31560a2) · [Final execution](verification/liat-final-execution.txt)
 
 ## Reproduce Liat’s audit
 

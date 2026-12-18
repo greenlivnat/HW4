@@ -1,6 +1,6 @@
 # Liat's Codex CLI prompt record
 
-**Owner** Liat Kafezider (`liatkaf`). Scope: her independent Catch the Fake audit and the final submission documentation. The two verbatim prompts below were recovered from user-only local Codex history and matched against the corresponding session user messages. The record contains the two scoped prompts and the relevant project evidence.
+**Owner** Liat Kafezider (`liatkaf`). Scope: her independent Catch the Fake audit and the final submission documentation. The three verbatim prompts below were recovered from user-only local Codex history and matched against the corresponding session user messages. The record contains the three scoped prompts and the relevant project evidence.
 
 ## LIAT-01 | Independent agent-led audit
 
@@ -307,6 +307,170 @@ Return a concise report containing:
 6. Documentation verification results.
 7. Git commit hash and publication status.
 8. Remaining blockers, assumptions, and limitations.
+````
+
+</details>
+
+## LIAT-03 | Final quality improvement and agent supervision
+
+**Objective and supervision.** Liat relayed the lecturer's feedback and specified the false-accusation tie-break, automatic mismatch award, numerical tie handling, Python line limit and separate technical and documentation commits. She defined the protected archive and authorized publication. The prior prompt records the audit-only scope and this prompt authorizes the targeted correction work.
+
+**Agent actions and findings.** Codex synchronized against shared main, recorded the nine-test baseline, and rechecked the archived game. It added runner-side verification and a 10-point mismatch award, decimal standings with the false-accusation tie-break, and a strict similarity margin of `1e-6` with an exact-copy guard. Tests used temporary mailbox/scoreboard fixtures. The original strict-copy report gives 31/60. The audit and the tolerant replay give 30/60. The updated strict replay also gives 58/60 on real answers because a previous full correction in r3-a had a cosine advantage of only about `5.96e-8`.
+
+**Verification and lessons.** All 20 tests passed, all 36 recorded deliveries and six key fingerprints matched, all six official scores reproduced, and every Python file met the 150-line limit. The original experiment, original evidence and Livnat's prompt record were preserved. Codex captured actual shell output. Use fixtures for rule branches the archive never exercised, and record unrounded scores and model versions before attributing a cross-run difference.
+
+**Commits and evidence.** The original independent audit is [9c47e36](https://github.com/greenlivnat/HW4/commit/9c47e36) and the final technical correction is [31560a2](https://github.com/greenlivnat/HW4/commit/31560a2). [Regression tests](tests/test_game_corrections.py) ? [Execution output](verification/liat-final-execution.txt) ? [Numerical findings](debate.md#8-post-audit-corrections)
+
+<details>
+<summary>Verbatim user prompt for the final improvement pass</summary>
+
+````text
+# HW4 – Final Quality Improvement and Agent Supervision
+
+## Context
+
+I am Liat, GitHub user liatkaf.
+Repository: https://github.com/greenlivnat/HW4
+Group identifier: LIATLVNT.
+
+My partner Livnat has completed her contribution.
+Do not require any further action from her.
+
+Our lecturer's feedback on the previous assignment emphasized:
+- CLI-based AI agent development.
+- Numbered documentation of actual prompts.
+- Visible human guidance, corrections and supervision.
+- Incremental development with meaningful Git commits.
+- Contributions from both partners.
+- A detailed README with screenshots and a PRD.
+
+## Phase 1 – Synchronization and baseline
+
+Safely synchronize the local repository with origin/main.
+Preserve all existing work from both partners.
+Check the repository status and run the existing tests.
+Record the baseline findings.
+
+## Phase 2 – Technical improvements
+
+1. Fix the hash-mismatch scoring path:
+   - If a key hash does not match its original commitment,
+     the detector must receive 10 points.
+   - Record the mismatch appropriately.
+
+2. Implement the lecturer's tie-breaking rule:
+   - If both agents have the same total score,
+     the agent with fewer false accusations wins.
+   - If both criteria are equal, report a tie.
+
+3. Investigate the strict-judge numerical discrepancy
+   (31/60 versus 30/60).
+   Document the findings and address numerical tie
+   handling without altering historical results.
+
+4. Add automated regression tests for all corrected
+   behaviors.
+
+5. Preserve the original game results, keys, logs,
+   screenshots and experimental evidence.
+
+Do not rerun the original six-turn experiment.
+
+Keep each Python file within the assignment's
+150-line limit.
+
+Create a meaningful Git commit for the technical
+improvements and regression tests.
+
+## Phase 3 – Documentation improvements
+
+Update README.md with a dedicated section titled:
+
+"Development Process and AI Agent Supervision"
+
+Clearly describe:
+- Livnat's original implementation.
+- Liat's independent Codex audit.
+- Findings identified during the audit.
+- Technical corrections.
+- Regression tests and final verification.
+- The actual contributions of both partners.
+
+Provide links to relevant files, evidence and commits.
+
+Update PRD.md:
+- Correct outdated documentation statuses.
+- Update requirements and acceptance criteria.
+- Distinguish original results from later improvements.
+- Preserve its retrospective status.
+
+Update CONTRIBUTION.md to reflect Liat's additional
+technical contribution accurately.
+
+Update debate.md with the new findings and corrections
+without changing the original experimental results.
+
+## Phase 4 – Personal prompt documentation
+
+Update PROMPTS-LIAT.md.
+
+Add this actual prompt as LIAT-03, in full.
+
+Document its:
+- Objective.
+- Agent actions.
+- Findings.
+- Corrections.
+- Verification results.
+- Lessons learned.
+- Relevant commit hashes.
+
+Do not invent historical prompts, user decisions,
+timestamps or evidence.
+
+Preserve Livnat's PROMPTS.md unchanged.
+
+Create a meaningful documentation commit.
+
+## Phase 5 – Final quality assurance
+
+- Run all relevant tests.
+- Verify the six original game results remain unchanged.
+- Verify all key hashes.
+- Check documentation consistency.
+- Validate relative links and screenshot references.
+- Verify both partners' GitHub contributions.
+- Capture genuine test execution evidence.
+- Add a screenshot only if an actual application or
+  terminal screenshot can be captured.
+
+Push all completed improvements to the existing
+public repository.
+
+Never force-push or overwrite another contributor's work.
+
+## Execution instructions
+
+Work autonomously from start to finish.
+Do not ask me questions or pause unnecessarily.
+Make reasonable assumptions where necessary.
+Use Codex CLI only.
+Minimize token usage.
+Do not modify anything unrelated to the assignment.
+Do not fabricate evidence or claim unperformed actions.
+
+Report any genuine blockers at the end.
+
+## Final report
+
+Provide a concise summary of:
+- Issues corrected.
+- Tests passed.
+- Files updated.
+- Commit hashes.
+- Publication status.
+- Remaining limitations.
+- Recommended self-assessment grade and justification.
 ````
 
 </details>

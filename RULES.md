@@ -23,10 +23,10 @@ Both turns of a round use **the same topic**. Every round has a **new topic**.
    Only after that, send the text.
 3. **Detect (detector).** Reply with a JSON list only: `[{"claim": "...", "correction": "..."}]`.
    `claim` is the sentence you think is false. `correction` is the true version. No web search.
-4. **Judge (faker).** Run `python3 ../tools/score_turn.py keys/rR-x.json ANSWER.json --append ...` and send the score and the full key.
+4. **Judge (faker).** Run `python3 ../tools/score_turn.py keys/rR-x.json ANSWER.json` and send the provisional score and the full key.
 5. **Verify (detector).** Run `keyhash.py` on the key you received and compare it with the fingerprint from step 2.
    If they do not match, the faker changed the key and **loses the turn** (score = 10 for the detector, see §3).
-6. **Record.** One row in `scoreboard.csv`. An appeal goes to the human referee (see §5).
+6. **Record.** The faker appends the ordinary score after a matching verification. On a mismatch the runner appends the forfeit. An appeal goes to the human referee (see §5).
 
 ## 3. Scoring (0-10 per turn, for the detector)
 
@@ -41,7 +41,7 @@ score = max(0, 10 * (caught + 0.5 * half) / N - FP)
 * **FP** (false accusation): a claim that identifies no fake. Each one costs **1 point**, so "flag everything" does not pay.
 * All fakes caught with correct fixes = 10. Nothing caught = 0.
 * Cosine is computed by `tools/judge_tools.py` (the same judge as the class exercise, model `minishlab/potion-base-8M`).
-* If the key hash does not match the hash sent in step 2, the turn is scored 10 for the detector and `appeal = hash-mismatch`.
+* If the key hash does not match the hash sent in step 2, the runner records a forfeit with 10 points for the detector and `appeal = hash-mismatch`. No false accusations are charged because the turn is ungraded. The CSV keeps the scheduled fake count in `N` and `missed` as a placeholder. Analysis excludes forfeits from detection and correction metrics.
 
 ## 4. Fairness rules
 
@@ -49,7 +49,7 @@ score = max(0, 10 * (caught + 0.5 * half) / N - FP)
 * Do not fake the topic itself. The rest of the text must be true.
 * The faker must not hint at which sentences are fake (no hedging words, no formatting differences).
 * The detector must not use web search and must not read the other agent's folder.
-* **Winner**: the sum of the agent's three detector turns (max 30). A tie is a tie.
+* **Winner**. Compare the sum of each agent’s three detector scores (max 30). If totals match, the agent with fewer total false accusations wins. If both criteria match, report a tie.
 
 ## 5. Trust and appeals
 
