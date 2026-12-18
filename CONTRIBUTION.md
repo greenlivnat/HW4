@@ -2,17 +2,18 @@
 
 | Partner | GitHub | Main work |
 |---|---|---|
-| Partner 1 | `greenlivnat` | Rules, tools, tests, the postman, running the 6-turn game with Claude Code, analysis, `debate.md`, README |
-| Partner 2 | `liatkaf` | Independent audit of all 6 turns on her own computer (`verification/liat.md`): hash order, hash match, re-scoring. Review of `RULES.md` and `debate.md` |
+| Livnat | `greenlivnat` | Rules, tools, tests, mailbox runner, original six-turn game with Claude Code, analysis, debate and README. |
+| Liat | `liatkaf` | Directed Codex to independently audit all six recorded turns. Codex ran the tests, verified delivery order and hashes, recalculated scores and metrics, repeated the judge experiment, and documented findings and limitations. |
 
-Both partners agreed on the rules, the topics and the reflection.
-The commit history shows both accounts: partner 1 built and ran the game, and partner 2 pushed her audit from her own clone.
+Both partners agreed on the rules, topics and reflection. See the [regenerated verification](verification/liat.md), [independent review](verification/liat-review.md), [agent log](verification/liat-agent-log.md) and [captured command output](verification/liat-execution.txt).
 
-## How partner 2 reproduces the audit
+## Reproduce Liat’s audit
 
-```bash
-git clone https://github.com/greenlivnat/HW4.git && cd HW4
-pip install -r requirements.txt
-python tools/verify_all.py liat
-git add verification/liat.md && git commit -m "Independent audit of all 6 turns (liat)" && git push
+Run from the repository root with the existing Windows virtual environment and cached embedding model.
+
+```powershell
+$env:HF_HUB_OFFLINE='1'
+.\.venv\Scripts\python.exe -m pytest -q -rs
+.\.venv\Scripts\python.exe tools/verify_all.py liat
+.\.venv\Scripts\python.exe verification/liat-audit.py
 ```
