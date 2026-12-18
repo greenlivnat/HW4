@@ -20,12 +20,16 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-from score_turn import score  # noqa: E402
+from score_turn import HASH_MISMATCH, mismatch_result, score  # noqa: E402
+from standings import outcome, standings  # noqa: E402
 
 
 def load_turns() -> list[dict]:
     rows = list(csv.DictReader((ROOT / "scoreboard.csv").open(encoding="utf-8")))
     for r in rows:
+        if r["appeal"] == HASH_MISMATCH:
+            r["recheck"] = mismatch_result(int(r["N"]))
+            continue
         tag = f"r{r['round']}-{r['faker'][-1]}"
         key = json.loads((ROOT / r["faker"] / "keys" / f"{tag}.json").read_text(encoding="utf-8"))
         ans = json.loads((ROOT / r["faker"] / "inbox" / f"{tag}_answer.json").read_text(encoding="utf-8"))
@@ -60,12 +64,16 @@ def tables(rows: list[dict]) -> str:
     for r in rows:
         tp = int(r["caught"]) + int(r["half"])
         fp, n = int(r["fp"]), int(r["N"])
-        prec = f"{tp / (tp + fp):.2f}" if tp + fp else "-"
+        forfeited = r["appeal"] == HASH_MISMATCH
+        prec = f"{tp / (tp + fp):.2f}" if tp + fp and not forfeited else "-"
+        recall = f"{tp / n:.2f}" if n and not forfeited else "-"
         same = "OK" if abs(r["recheck"]["score"] - float(r["score"])) < 0.01 else f"DIFF {r['recheck']['score']}"
         out.append(f"| {r['round']} | {r['detector']} | {n} | {tp} | {r['caught']} | {r['half']} | "
-                   f"{r['missed']} | {fp} | {prec} | {tp / n:.2f} | {r['score']} | {same} |")
+                   f"{r['missed']} | {fp} | {prec} | {recall} | {r['score']} | {same} |")
     by_type: dict[str, list[int]] = defaultdict(lambda: [0, 0, 0])
     for r in rows:
+        if r["appeal"] == HASH_MISMATCH:
+            continue
         for fake, res in zip(r["key"]["fakes"], r["recheck"]["per_fake"]):
             by_type[fake["type"]][["caught", "half", "missed"].index(res["status"])] += 1
     out += ["", "| fake type | total | caught | half | missed | caught rate |",
@@ -76,15 +84,17 @@ def tables(rows: list[dict]) -> str:
             "| turn | game (judge v1) | copy attack, judge v1 | game, strict v2 | copy attack, strict v2 |",
             "|---|---:|---:|---:|---:|"]
     for r in rows:
+        if r["appeal"] == HASH_MISMATCH:
+            continue
         f = r["key"]["fakes"]
         copy = [{"claim": x["fake"], "correction": x["fake"]} for x in f]
         cells = [score(f, c, strict=st)["score"] for st in (False, True) for c in (r["answer"], copy)]
         out.append(f"| r{r['round']}-{r['faker'][-1]} | {cells[0]:g} | {cells[1]:g} | {cells[2]:g} | {cells[3]:g} |")
-    totals = defaultdict(float)
-    for r in rows:
-        totals[r["detector"]] += float(r["score"])
-    out += ["", "| agent | total as detector (max 30) |", "|---|---:|"]
-    out += [f"| {a} | {v:g} |" for a, v in sorted(totals.items())]
+    ranking = standings(rows)
+    out += ["", "| agent | total as detector (max 30) | false accusations |",
+            "|---|---:|---:|"]
+    out += [f"| {agent} | {points:g} | {fp} |" for agent, (points, fp) in ranking]
+    out += ["", outcome(ranking)]
     return "\n".join(out) + "\n"
 
 

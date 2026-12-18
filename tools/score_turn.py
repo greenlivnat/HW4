@@ -20,6 +20,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 ID_THRESHOLD = 0.75
 FIX_THRESHOLD = 0.80
+STRICT_MARGIN = 1e-6
+HASH_MISMATCH = "hash-mismatch"
 FIELDS = ["round", "faker", "detector", "N", "caught", "half", "missed", "fp", "score", "appeal"]
 
 
@@ -27,7 +29,7 @@ def score(fakes: list[dict], claims: list[dict], sim=None, strict: bool = False)
     """Match claims to fakes greedily (best cosine first) and score the turn.
 
     strict=True (judge v2, analysis only): a fix also has to be closer to the
-    truth than to the fake itself, so copying the fake earns no credit.
+    truth than to the fake by more than the margin. Exact copies earn at most half.
     """
     if sim is None:
         from judge_tools import cosine as sim
@@ -47,10 +49,13 @@ def score(fakes: list[dict], claims: list[dict], sim=None, strict: bool = False)
             rows.append({"id": f.get("id", fi + 1), "type": f.get("type", ""), "status": "missed"})
             continue
         ci, s_id = match[fi]
-        s_fix = sim(claims[ci].get("correction", "") or "", f["truth"])
+        correction = claims[ci].get("correction", "") or ""
+        s_fix = sim(correction, f["truth"])
         ok = s_fix >= FIX_THRESHOLD
-        if strict:
-            ok = ok and s_fix > sim(claims[ci].get("correction", "") or "", f["fake"])
+        if strict and ok:
+            ok = correction.strip() != f["fake"].strip() and (
+                s_fix - sim(correction, f["fake"]) > STRICT_MARGIN
+            )
         caught += ok
         half += not ok
         rows.append({"id": f.get("id", fi + 1), "type": f.get("type", ""),
@@ -62,6 +67,12 @@ def score(fakes: list[dict], claims: list[dict], sim=None, strict: bool = False)
     return {"N": n, "caught": caught, "half": half, "missed": n - caught - half,
             "fp": len(fp_claims), "score": round(value, 2), "per_fake": rows,
             "false_accusations": fp_claims}
+
+
+def mismatch_result(n: int) -> dict:
+    """Award a forfeited turn without grading against the uncommitted key."""
+    return {"N": n, "caught": 0, "half": 0, "missed": n, "fp": 0, "score": 10.0,
+            "per_fake": [], "false_accusations": []}
 
 
 def append_row(path: Path, key: dict, detector: str, result: dict, appeal: str) -> None:
@@ -86,10 +97,13 @@ def main() -> int:
     ap.add_argument("--appeal", default="none")
     a = ap.parse_args()
     key = json.loads(Path(a.key).read_text(encoding="utf-8"))
-    claims = json.loads(Path(a.answer).read_text(encoding="utf-8"))
-    if isinstance(claims, dict):
-        claims = claims.get("claims", [])
-    result = score(key["fakes"], claims)
+    if a.appeal == HASH_MISMATCH:
+        result = mismatch_result(len(key["fakes"]))
+    else:
+        claims = json.loads(Path(a.answer).read_text(encoding="utf-8"))
+        if isinstance(claims, dict):
+            claims = claims.get("claims", [])
+        result = score(key["fakes"], claims)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     if a.append:
         append_row(Path(a.append), key, a.detector, result, a.appeal)
