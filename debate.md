@@ -125,6 +125,16 @@ In our game the check was **6 of 6 MATCH**. The hash does **not** prevent a key 
 A judge who is also a player must be **bound before** it sees the evidence (commit and hash), **checkable** (deterministic code, the key revealed afterwards, independent re-scoring),
 and **appealable** to a human. Even then, the judge is only as good as its measuring tool: here the faker was honest, but the cosine rule was easy to fool.
 
+## 7. Independent audit
+
+Liat directed Codex CLI to audit the saved game in commit `9c47e36`. All nine automated tests passed, including the real cosine test. Codex checked all 36 recorded mailbox payloads and their order, confirmed all six key commitments, and reproduced all six official scores. Agent-b’s 30–29 win stands. [Execution output](verification/liat-execution.txt)
+
+The audit reproduced the copy score of 58/60 under v1. Under v2, both the independent checker and the production scorer awarded copies 30/60 in the audit environment. The original experiment in §6.2 reported 31/60. The difference is r3-a, where the archived analysis reports 6 and the audit reproduced 5. The unrounded fake–truth and fake–fake cosines tied for the reversal case in the audit environment. The earlier environment and intermediate values are unavailable. The real scores reproduced under both judges. [Independent review](verification/liat-review.md#copy-and-strict-judge-comparison)
+
+The rules give the detector 10 points on a key-hash mismatch. The runner flags a mismatch as an appeal, then appends an ordinary score. All six archived keys matched. Fisher’s exact test reproduced two-sided p = 1.0 for full catches. Fakes within a turn share a topic, author and judge, and topic changes alongside difficulty and fake count. This game gives limited evidence about detector ability or the effect of difficulty. [Statistical and implementation limitations](verification/liat-review.md#limitations-and-recommendations)
+
+For future runs, apply and test the mismatch award, record the exact dependency versions and model snapshot, test strict-judge ties and exact copies, and use source-backed human adjudication for disputed factual corrections. Repeated turns with balanced topics would improve the comparison.
+
 ## Remember the four principles
 * **A model is a statistical guesser**: the agents "know" the same famous facts, so famous fakes are easy and the key's own truth can be wrong (the pilot).
 * **10% build, 90% check**: tests (9), an independent re-check, the audit and the stress test are most of this repository.

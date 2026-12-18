@@ -2,10 +2,14 @@
 
 | Partner | GitHub | Main work |
 |---|---|---|
-| Livnat | `greenlivnat` | Rules, tools, tests, mailbox runner, original six-turn game with Claude Code, analysis, debate and README. |
-| Liat | `liatkaf` | Directed Codex to independently audit all six recorded turns. Codex ran the tests, verified delivery order and hashes, recalculated scores and metrics, repeated the judge experiment, and documented findings and limitations. |
+| Livnat | `greenlivnat` | Led the original implementation and experiments, including the rules, tools, tests, mailbox runner, analysis and original submission write-up. |
+| Liat | `liatkaf` | Set the scope and evidence safeguards for the independent audit, directed Codex CLI’s verification and critical review, and specified the final documentation, quality checks and publication. |
 
-Both partners agreed on the rules, topics and reflection. See the [regenerated verification](verification/liat.md), [independent review](verification/liat-review.md), [agent log](verification/liat-agent-log.md) and [captured command output](verification/liat-execution.txt).
+Both partners agreed on the rules, topics and reflection. The rules reserve appeal decisions for the human referee. The recorded game has no filed appeals. Liat authorized the scoped commits and publication under her GitHub identity.
+
+The two Claude Code sessions played the original game, generated the game content, scored the answers and verified the revealed keys. Under Liat’s direction, Codex CLI ran the audit tests, independently checked hashes and scores, investigated the strict-judge discrepancy, and prepared the audit and final documentation. [Original experiment](debate.md) · [Independent review](verification/liat-review.md) · [Agent log](verification/liat-agent-log.md) · [Execution output](verification/liat-execution.txt)
+
+Each partner maintains her own prompt documentation. [PROMPTS-LIAT.md](PROMPTS-LIAT.md) records Liat’s instructions to Codex CLI. Livnat maintains her individual prompt documentation separately. The [shared prompt record](PROMPTS.md) documents the original Claude Code build and game prompts.
 
 ## Reproduce Liat’s audit
 
