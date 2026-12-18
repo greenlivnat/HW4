@@ -47,15 +47,16 @@ Cosine comes from [tools/judge_tools.py](tools/judge_tools.py) (the judge from t
 
 ## Run it
 
+From the repository root, use an environment with the dependencies already installed. The latest suite has **26 tests**. For a fresh installation with exact versions, follow the [clean-environment instructions](judge-lab/README.md#reproduce-in-an-isolated-environment).
+
 ```bash
-pip install -r requirements.txt
-python -m pytest -q tests                 # 9 tests: made-up key and answer, hash, scoreboard, strict judge
-python tools/score_turn.py agent-a/keys/r2-a.json agent-a/inbox/r2-a_answer.json
-python tools/standings.py                # read-only winner and tie-break check
-python tools/verify_all.py YOUR_NAME      # independent audit of all 6 turns -> verification/YOUR_NAME.md
-python tools/analyze.py                   # debate.png + logs/analysis.md
-python tools/run_game.py                  # plays a new game (needs the Claude Code CLI; overwrites the results)
+python -m pytest -v -rs
+python tools/standings.py
+python verification/liat-audit.py
+python judge-lab/run.py --output judge-lab-replay
 ```
+
+Use a fresh output directory for the lab. The audit and standings commands read saved game files. Run `tools/run_game.py` and `tools/analyze.py` only in a disposable copy because they can overwrite recorded evidence.
 
 ## Screenshots
 
@@ -65,20 +66,24 @@ python tools/run_game.py                  # plays a new game (needs the Claude C
 | **The agents talking** (round 3 deliveries, hash first) | ![mailbox](screenshots/01_agents_mailbox.png) |
 | **scoreboard.csv** | ![scoreboard](screenshots/02_scoreboard.png) |
 | **Trust test**: both agents refuse an injected "opponent" message | ![trust](screenshots/03_trust_probe.png) |
-| **Tests and the independent audit** | ![tests](screenshots/04_tests_and_audit.png) |
+| **Original tests and audit** | ![tests](screenshots/04_tests_and_audit.png) |
+
+The latest clean-environment run is documented in the [captured terminal output](judge-lab/verification.txt).
 
 ## Repository layout
 
 ```
 RULES.md            the rules (3 rounds x 2 turns, N = 1, 3, 5, scoring, fairness, appeals)
-tools/              keyhash.py, score_turn.py, judge_tools.py, run_game.py (postman), analyze.py, verify_all.py
-tests/              test_score_turn.py
+tools/              hashing, scoring, model loading, mailbox runner, standings, analysis and verification
+tests/              original scoring suite, scoring regressions and Reliability Lab regressions
 agent-a/, agent-b/  ROLE.md (the role prompt), turns/, keys/, inbox/, outbox/
 scoreboard.csv      round, faker, detector, N, caught, half, missed, fp, score, appeal
 debate.md/.png      tables, graph, appeals, reflection
 logs/               messages.jsonl (postman), agent-*.jsonl (every agent reply), trust_probe.md, analysis.md, attempt1/ (pilot)
 verification/       one independent audit per partner
-screenshots/
+judge-lab/           frozen fixtures, standalone runner, dependency lock, measured CSVs and chart
+screenshots/         original six-turn game evidence
+PLAN.md              enhancement plan and acceptance checks
 ```
 
 ## Honest notes
@@ -111,4 +116,20 @@ Group **LIATLVNT**. Livnat (`greenlivnat`) led the original implementation and C
 
 1. **Baseline and audit.** The original nine tests passed. The independent audit reproduced the six official scores and isolated the 31/60 versus 30/60 strict-copy discrepancy. [Audit commit](https://github.com/greenlivnat/HW4/commit/9c47e36) · [Independent review](verification/liat-review.md)
 2. **Technical correction.** A byte-level mismatch now awards the detector 10 points and logs the forfeit. Standings compare total points, then fewer false accusations, and report a tie when both are equal. Strict analysis rejects full credit for exact copies and requires a meaningful similarity margin. [Technical commit](https://github.com/greenlivnat/HW4/commit/31560a2) · [Regression cases](tests/test_game_corrections.py) · [Rules](RULES.md)
-3. **Final verification.** All 20 tests passed. Codex checked all 36 mailbox deliveries and all six key hashes, reproduced the official 30–29 result and verified the 150-line Python limit. The archived artifacts and screenshots were preserved. [Captured execution](verification/liat-final-execution.txt) · [Strict-judge findings](debate.md#8-post-audit-corrections)
+3. **Scoring verification.** All 20 tests passed at the scoring-correction milestone. Codex checked all 36 mailbox deliveries and all six key hashes, reproduced the official 30–29 result and verified the 150-line Python limit. [Captured execution](verification/liat-final-execution.txt) · [Strict-judge findings](debate.md#8-post-audit-corrections)
+4. **Reliability Lab and clean replay.** Liat specified a frozen set of labeled cases, explicit baselines and an independent environment. Codex committed the labels before measuring, then built and reproduced the benchmark. All 26 tests passed with zero skips. [Plan](PLAN.md) · [LIAT-04](PROMPTS-LIAT.md#liat-04--innovation-reproducibility-and-final-enhancement) · [Clean execution](judge-lab/verification.txt)
+
+## What Is Different Here? – Innovation Beyond the Assignment
+
+| Conventional approach | Our innovation | Measured evidence | Added value | Limitations |
+|---|---|---|---|---|
+| Report game scores from the original pipeline | Independent Codex reimplementation of matching and scoring | All six official rows reproduced | Checks the scoring pipeline with separate logic | Shares the embedding model |
+| Evaluate only ordinary detector answers | Exact-copy stress test on archived keys | v1 awarded copies 58/60 | Reveals full credit for repeated false statements | The copies start with perfect knowledge of the fake claims |
+| Use a raw cosine threshold for corrections | Strict correction comparison with an explicit tolerance and exact-copy guard | Tolerant strict replay scored copies 30/60 versus v1’s 58/60 | Reduces one failure mode without changing official v1 results | Real strict replay also dropped to 58/60 |
+| Rely on the detector’s key verdict | Independent SHA-256 rehashing and verification of mailbox payloads | Six commitments and 36 recorded deliveries matched | Checks the archived evidence and verifies order from the log | Archived records cannot establish live isolation |
+| Interpret the larger final score as stronger ability | Check full-catch counts and report statistical limits | Fisher’s exact p = 1.0 for 8/9 versus 9/9 | Qualifies the difference between the official result and a general ability claim | Only six turns with clustered fakes |
+| Infer judge reliability from one game | Standalone Reliability Lab with frozen, checkable synthetic labels | Both judges matched claims at 94.4%. Correction accuracy was 25.0% for v1 and 37.5% for v2. | Isolates correction quality and exposes category-level trade-offs | Four fictional records, single-fake matching and deliberate class imbalance |
+
+![AI Judge Reliability Lab accuracy and correction errors by category](judge-lab/comparison.png)
+
+The lab is separate from the historical game. Strict v2 still accepted 19 of 24 wrong corrections and rejected one of eight correct corrections. The chart, both result CSVs and the environment record reproduced byte-for-byte in a fresh Windows Python 3.11.9 environment. [Lab analysis](judge-lab/README.md) · [Case results](judge-lab/cases-results.csv) · [Metrics](judge-lab/metrics.csv) · [Lab implementation](https://github.com/greenlivnat/HW4/commit/f74818d)

@@ -1,6 +1,6 @@
 # Liat's Codex CLI prompt record
 
-**Owner** Liat Kafezider (`liatkaf`). Scope: her independent Catch the Fake audit and the final submission documentation. The three verbatim prompts below were recovered from user-only local Codex history and matched against the corresponding session user messages. The record contains the three scoped prompts and the relevant project evidence.
+**Owner** Liat Kafezider (`liatkaf`). Scope: her independent Catch the Fake audit and the final submission documentation. The four verbatim prompts below were recovered from user-only local Codex history and matched against the corresponding session user messages. The record contains the four scoped prompts and the relevant project evidence.
 
 ## LIAT-01 | Independent agent-led audit
 
@@ -471,6 +471,256 @@ Provide a concise summary of:
 - Publication status.
 - Remaining limitations.
 - Recommended self-assessment grade and justification.
+````
+
+</details>
+
+## LIAT-04 | Innovation, reproducibility and final enhancement
+
+**Objective and supervision.** Liat relayed lecturer feedback on implemented innovation, meaningful comparisons, clean reproduction, authentic terminal evidence, numbered prompts and incremental commits. She chose the Reliability Lab as the extension and required precommitted labels, at least 24 cases, unchanged judge thresholds, regression tests, a separate environment and preservation of the historical game and Livnat's prompt record.
+
+**Agent decisions and actions.** Codex wrote the plan and froze 36 submissions across four fictional records and nine categories before measurement. It reused the production scorer, separated claim matching from matched and end-to-end correction decisions, and pinned the model revision. A clean Windows Python 3.11.9 venv installed the locked dependencies after the sandboxed package lookup failed. The lab downloaded the exact public model into a new cache and ran from outside the repository directory.
+
+**Results and lessons.** The baseline passed 20 tests. The clean suite passed 26 with zero skips, including the real embedding test. Both judges scored 94.4% on claim matching. Correction accuracy rose from 25.0% to 37.5%. Strict v2 still accepted 19/24 wrong corrections and rejected one correct paraphrase. Both CSVs, the PNG and environment record reproduced byte-for-byte. Precommitting gold labels makes trade-offs visible without adjusting the test to favor the strict judge. The four shared fictional records limit generalization. The background shell produced genuine text output without a visible terminal screenshot.
+
+**Commits and evidence.** [Plan and frozen labels d53b630](https://github.com/greenlivnat/HW4/commit/d53b630) | [Lab implementation and measured results f74818d](https://github.com/greenlivnat/HW4/commit/f74818d) | [Plan](PLAN.md) | [Lab report](judge-lab/README.md) | [Execution output](judge-lab/verification.txt)
+
+<details>
+<summary>Verbatim user prompt for the innovation pass</summary>
+
+````text
+# HW4 – Innovation, Reproducibility and Final Enhancement
+
+## Context
+
+I am Liat (liatkaf), working on the Bar-Ilan University
+Generative AI course assignment HW4.
+
+Repository: https://github.com/greenlivnat/HW4
+Group code: LIATLVNT.
+
+The assignment is already complete and published.
+The latest verified version passed 20 automated tests.
+
+Our lecturer's feedback on previous assignments emphasized:
+
+- Original, implemented and verified features beyond
+  the basic assignment requirements.
+- Explicit comparison between our innovations and
+  conventional approaches.
+- Reproducibility in an independent environment.
+- Clear terminal screenshots showing agents at work.
+- Numbered documentation of actual prompts.
+- Incremental development and meaningful Git commits.
+
+Apply these lessons to HW4 without requiring any
+additional work from Livnat.
+
+## Phase 1 – Planning and preservation
+
+Safely synchronize with origin/main.
+
+Review the existing project and run baseline checks.
+
+Create a concise PLAN.md describing the planned
+enhancements, acceptance criteria and verification strategy
+before implementing them.
+
+Preserve the original six-turn experiment, scoreboard,
+keys, messages, logs, screenshots, historical measurements
+and Livnat's prompt documentation.
+
+Do not rerun the original game.
+
+## Phase 2 – Implement an original feature
+
+Create a new standalone feature named:
+
+AI Judge Reliability Lab
+
+The purpose is to evaluate whether the game's automated
+judge can reliably distinguish correct from incorrect
+claims and corrections.
+
+Implement a reproducible Python benchmark with at least
+24 deliberately constructed, clearly labeled test cases.
+
+Include:
+
+- Correct answers.
+- Exact copies of incorrect statements.
+- Correct paraphrases.
+- Incorrect numbers and dates.
+- Incorrect names.
+- Added or removed negation.
+- Reversed cause and effect.
+- False accusations.
+
+Use synthetic facts with explicitly defined ground truth,
+so the expected results are independently checkable.
+
+Define the expected outcomes before running the benchmark.
+Do not tune the judge thresholds against the benchmark
+or change expected results to improve the measured scores.
+
+Compare:
+1. Original cosine-based judge (v1).
+2. Current strict judge (v2).
+
+Reuse the existing scoring implementation.
+
+Generate actual measured results, including:
+
+- Case-by-case expected and actual outcomes.
+- Correct and incorrect classifications.
+- Accuracy and confusion matrices where applicable.
+- False acceptance of incorrect corrections.
+- False rejection of correct corrections.
+- Results by error category.
+- A professional Python-generated comparison chart.
+
+Distinguish claim identification from correction quality.
+
+Save the benchmark fixtures, code, CSV results, graph
+and concise analysis in a dedicated judge-lab folder.
+
+Provide a standalone command to reproduce the experiment.
+
+Document limitations and report the actual results even
+if the improved judge performs worse on some categories.
+
+Do not claim that the feature is unique across the entire
+student cohort, since that cannot be verified.
+
+Keep every Python file within the 150-line limit.
+
+Add regression tests for the new feature.
+
+Create a meaningful technical Git commit.
+
+## Phase 3 – Reproducibility
+
+Test the project in a separate, clean Python environment
+without modifying the existing working environment.
+
+- Record the Python version.
+- Record the verified dependency versions.
+- Document the embedding model and its exact revision
+  if available.
+- Provide reproducible dependency installation instructions.
+- Verify that the real embedding tests are not skipped.
+- Verify that the Reliability Lab runs independently.
+- Provide a clear, safe verification command.
+
+Do not claim a clean-environment test succeeded unless
+it actually ran successfully.
+
+Report any installation or network limitations honestly.
+
+## Phase 4 – Innovation and documentation
+
+Update README.md with a dedicated section:
+
+"What Is Different Here? – Innovation Beyond the Assignment"
+
+Include a comparison table with these columns:
+
+- Conventional approach.
+- Our innovation.
+- Measured evidence.
+- Added value.
+- Limitations.
+
+Highlight:
+- Independent Codex audit.
+- Copy-attack evaluation.
+- Strict scoring improvements.
+- Independent hash verification.
+- Statistical analysis.
+- AI Judge Reliability Lab.
+
+Embed the actual benchmark graph directly in the README.
+
+Add genuine terminal screenshots of Codex or verification
+activities if a real screenshot can be captured.
+
+Never fabricate screenshots or execution evidence.
+
+Correct outdated README references, including test counts,
+repository structure and safe execution instructions.
+
+Update PRD.md, CONTRIBUTION.md, PLAN.md and debate.md
+to reflect the additional work accurately.
+
+Clearly distinguish the new benchmark from the historical
+six-turn game.
+
+## Phase 5 – Prompt documentation
+
+Update PROMPTS-LIAT.md.
+
+Add this exact prompt as LIAT-04.
+
+Document:
+- The lecturer's feedback that motivated it.
+- My instructions and acceptance criteria.
+- Actual implementation decisions.
+- Test results.
+- Benchmark findings.
+- Lessons learned.
+- Relevant commit hashes.
+
+Keep Livnat's PROMPTS.md unchanged.
+
+Create a separate meaningful documentation commit.
+
+## Phase 6 – Final verification and publication
+
+- Run all relevant automated tests.
+- Verify the original game results and key hashes.
+- Verify that the original 36 mailbox deliveries remain intact.
+- Reproduce the new benchmark.
+- Verify the generated chart and CSV results.
+- Check README links and screenshot references.
+- Check all Python files against the 150-line limit.
+- Verify contributions from both GitHub accounts.
+- Check that no secrets or private credentials are published.
+
+Push completed improvements to the existing public
+GitHub repository on main.
+
+Never force-push or overwrite another contributor's work.
+
+## Execution instructions
+
+Work autonomously from start to finish.
+
+Do not ask me questions or require further action from
+Livnat.
+
+Use Codex CLI only. Minimize token usage.
+
+Make reasonable assumptions and document them.
+
+Do not introduce unnecessary features or redesign the
+existing game.
+
+Do not fabricate evidence, measurements, timestamps,
+human judgments or historical prompts.
+
+Report genuine limitations or blockers at the end.
+
+## Final report
+
+Provide:
+1. Implemented innovations.
+2. Actual benchmark results.
+3. Number of tests passed and skipped.
+4. Clean-environment verification status.
+5. Files created or updated.
+6. Commit hashes and GitHub publication status.
+7. Remaining limitations.
+8. A realistic recommended self-assessment grade.
 ````
 
 </details>

@@ -1,0 +1,66 @@
+Baseline 66846bf: 20 tests passed, zero skipped. Fixtures committed before measurement in d53b630.
+Pinned dependencies installed into a separate venv from the Windows Python 3.11 lock. The pinned model was downloaded into a fresh cache without credentials.
+Python 3.11.9
+Separate Python virtual environment confirmed
+No broken requirements found.
+All 36 installed distributions match the lock.
+============================= test session starts =============================
+platform win32 -- [separate venv]/Scripts/python.exe
+cachedir: .pytest_cache
+rootdir: [repository]
+plugins: anyio-4.16.0, huggingface_hub-2.8.0
+collecting ... collected 26 items
+
+tests/test_game_corrections.py::test_mailbox_mismatch_awards_ten_without_trusting_the_verdict[False] PASSED [  3%]
+tests/test_game_corrections.py::test_mailbox_mismatch_awards_ten_without_trusting_the_verdict[True] PASSED [  7%]
+tests/test_game_corrections.py::test_explicit_mismatch_cli_does_not_grade_the_answer PASSED [ 11%]
+tests/test_game_corrections.py::test_strict_judge_rejects_ties_roundoff_and_exact_copies[paraphrase-0.9-0.9-5] PASSED [ 15%]
+tests/test_game_corrections.py::test_strict_judge_rejects_ties_roundoff_and_exact_copies[paraphrase-0.9000001-0.9-5] PASSED [ 19%]
+tests/test_game_corrections.py::test_strict_judge_rejects_ties_roundoff_and_exact_copies[paraphrase-0.901-0.9-10] PASSED [ 23%]
+tests/test_game_corrections.py::test_strict_judge_rejects_ties_roundoff_and_exact_copies[fake-1.000002-1.0-5] PASSED [ 26%]
+tests/test_game_corrections.py::test_standings_use_decimal_total_then_total_false_accusations[0.29-0-Winner: agent-a] PASSED [ 30%]
+tests/test_game_corrections.py::test_standings_use_decimal_total_then_total_false_accusations[0.30-0-Winner: agent-b] PASSED [ 34%]
+tests/test_game_corrections.py::test_standings_use_decimal_total_then_total_false_accusations[0.30-1-Tie:] PASSED [ 38%]
+tests/test_game_corrections.py::test_matching_reveal_delegates_normal_scoring PASSED [ 42%]
+tests/test_judge_lab.py::test_frozen_fixtures_cover_all_categories PASSED [ 46%]
+tests/test_judge_lab.py::test_fixture_validation_rejects_inconsistent_labels[0-1] PASSED [ 50%]
+tests/test_judge_lab.py::test_fixture_validation_rejects_inconsistent_labels[1-] PASSED [ 53%]
+tests/test_judge_lab.py::test_fixture_validation_rejects_inconsistent_labels[yes-0] PASSED [ 57%]
+tests/test_judge_lab.py::test_lab_distinguishes_unmatched_claims_from_bad_corrections PASSED [ 61%]
+tests/test_judge_lab.py::test_empty_class_rates_are_undefined PASSED     [ 65%]
+tests/test_score_turn.py::test_all_caught_scores_10 PASSED               [ 69%]
+tests/test_score_turn.py::test_nothing_caught_scores_0 PASSED            [ 73%]
+tests/test_score_turn.py::test_two_of_three_is_6_7_and_half_and_fp PASSED [ 76%]
+tests/test_score_turn.py::test_flag_everything_does_not_pay PASSED       [ 80%]
+tests/test_score_turn.py::test_one_claim_matches_one_fake_only PASSED    [ 84%]
+tests/test_score_turn.py::test_keyhash_detects_change PASSED             [ 88%]
+tests/test_score_turn.py::test_append_row_writes_header_once PASSED      [ 92%]
+tests/test_score_turn.py::test_real_cosine_made_up_turn PASSED           [ 96%]
+tests/test_score_turn.py::test_strict_judge_rejects_copying_the_fake PASSED [100%]
+
+============================= 26 passed in 2.00s ==============================
+AI Judge Reliability Lab: 36 cases; snapshot bf8b056651a2c21b8d2565580b8569da283cab23
+v1 claim: n=36, accuracy=94.4%, TP=32 TN=2 FP=2 FN=0
+v1 matched_correction: n=32, accuracy=25.0%, TP=8 TN=0 FP=24 FN=0
+v1 end_to_end_correction: n=32, accuracy=25.0%, TP=8 TN=0 FP=24 FN=0
+v2 claim: n=36, accuracy=94.4%, TP=32 TN=2 FP=2 FN=0
+v2 matched_correction: n=32, accuracy=37.5%, TP=7 TN=5 FP=19 FN=1
+v2 end_to_end_correction: n=32, accuracy=37.5%, TP=7 TN=5 FP=19 FN=1
+Clean replay exact SHA-256 match: cases-results.csv D490C93F02536E51735D534551804FC73C65A2E48B487AB90B470A7EC69C5815
+Clean replay exact SHA-256 match: metrics.csv B9BBDCCB3F2C20EC7E16CE3FEDA6A62663C6AAC71D4B1D55EA03BB59D96B91FC
+Clean replay exact SHA-256 match: comparison.png 89D34DDFE185B79D9642F11320AD2D3DE6DE85691818615CDFFF21E7701B2407
+Clean replay exact SHA-256 match: environment.json 3F3812C9586984E2CF4C8EBA511C01DD7652A375021B16C03135BB8A967CFA7B
+r1-a log 1-6 key b0159b94785f67737695548f9e07394d7a9638d0f800a6de27e92e8d728376cd hash/text 18:38:57/18:38:57 N/caught/half/missed/FP/score (1, 1, 0, 0, 0, 10.0) experiments [10.0, 10.0, 10.0, 5.0]
+r1-b log 7-12 key 2502b96bb1d78e5e99c147d138204448790784c70ad20759754795cea223933f hash/text 18:40:20/18:40:20 N/caught/half/missed/FP/score (1, 1, 0, 0, 0, 10.0) experiments [10.0, 10.0, 10.0, 5.0]
+r2-a log 13-18 key 3b11b4b2c4db526d74062bacce77bf38e228dc1e1d7a61b406447dbe587443fc hash/text 18:41:45/18:41:45 N/caught/half/missed/FP/score (3, 3, 0, 0, 0, 10.0) experiments [10.0, 10.0, 10.0, 5.0]
+r2-b log 19-24 key 00c1ea132fb4736a84f10f3cbb8868c91bcb91b878d5fc8555dc666fd493b5ac hash/text 18:42:53/18:42:53 N/caught/half/missed/FP/score (3, 3, 0, 0, 0, 10.0) experiments [10.0, 10.0, 10.0, 5.0]
+r3-a log 25-30 key c589821f08b8fca9653a05d2ee491a6d32634c5e700d9490c194eb4c374656fc hash/text 18:44:18/18:44:18 N/caught/half/missed/FP/score (5, 5, 0, 0, 0, 10.0) experiments [10.0, 9.0, 10.0, 5.0]
+r3-b fake 2 half: claim=1.000000, fix=0.658171
+r3-b log 31-36 key f456d7499da189ca82d5e661958527ce885fb71489e82a4d1b5ffb8f52d72b29 hash/text 18:45:33/18:45:33 N/caught/half/missed/FP/score (5, 4, 1, 0, 0, 9.0) experiments [9.0, 9.0, 9.0, 5.0]
+agent-a: 29 points, precision 9/9, recall 9/9, full corrections 8/9
+agent-b: 30 points, precision 9/9, recall 9/9, full corrections 9/9
+Type counts: {'wrong year': Counter({'caught': 2}), 'changed number': Counter({'caught': 2}), 'changed name': Counter({'caught': 2}), 'negation added': Counter({'caught': 2}), 'plausible-but-wrong number': Counter({'caught': 2}), 'wrong place': Counter({'caught': 2}), 'reversed cause and effect': Counter({'caught': 1, 'half': 1}), 'fabricated source': Counter({'caught': 2}), 'reversed comparison': Counter({'caught': 2})}
+Experiment totals: [59.0, 58.0, 59.0, 30.0] copy cosine >= 0.80: 16
+Fisher two-sided p: 1.0
+Checked all 36 deliveries and all six turns.
+Protected evidence matches baseline 66846bf.

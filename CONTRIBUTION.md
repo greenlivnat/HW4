@@ -13,6 +13,8 @@ The two Claude Code sessions played the original game, generated the game conten
 
 For the final pass, Liat relayed the lecturer’s tie-break rule and directed Codex to implement the mismatch award, resolve numerical near-ties and write regressions while preserving the original run. Codex edited the tools and tests, verified the archive again and captured the resulting test output. [LIAT-03](PROMPTS-LIAT.md#liat-03--final-quality-improvement-and-agent-supervision) · [Technical commit](https://github.com/greenlivnat/HW4/commit/31560a2) · [Final execution](verification/liat-final-execution.txt)
 
+Liat then set the Reliability Lab’s scope, the requirement to freeze expectations before measurement, and the clean-environment acceptance checks. Codex constructed the labeled fixtures, reused the existing judges, produced the comparison and ran the separate-environment verification. Livnat’s original game and prompt record were preserved. [LIAT-04](PROMPTS-LIAT.md#liat-04--innovation-reproducibility-and-final-enhancement) · [Lab report](judge-lab/README.md) · [Lab commit](https://github.com/greenlivnat/HW4/commit/f74818d)
+
 ## Reproduce Liat’s audit
 
 Run from the repository root with the existing Windows virtual environment and cached embedding model.

@@ -12,4 +12,9 @@ Baseline: public main at `66846bf`, clean working tree, 20 tests passed with the
 
 ## Verification record
 
-The implementation, clean-environment results, and any differences from this plan will be recorded here after execution.
+- [d53b630](https://github.com/greenlivnat/HW4/commit/d53b630) froze the plan and all 36 fixtures before scoring.
+- [f74818d](https://github.com/greenlivnat/HW4/commit/f74818d) added the lab, test fixtures, pinned dependency lock and measured outputs. No judge threshold or gold label was tuned.
+- The sandboxed package-install attempt could not resolve the pinned packages. The public PyPI retry installed all 36 locked distributions in a clean Windows venv, and the public model snapshot was downloaded into a fresh cache. All 26 tests passed with no skips. Running the lab outside the repository reproduced both CSVs, the PNG and the environment record byte-for-byte.
+- The independent archive audit confirmed six commitments, 36 deliveries and the official 30-29 result. The original archive paths matched the baseline. Genuine text output documents the run. The background shell had no visible terminal for a screenshot.
+
+[Lab method and findings](judge-lab/README.md) | [Execution evidence](judge-lab/verification.txt)

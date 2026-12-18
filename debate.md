@@ -150,6 +150,12 @@ In r3-a, production float32 cosine gave `1.0000001192092896` for both the exact 
 
 The tolerant strict judge counts one extra half-credit case in r3-a versus the previous audit’s strict comparison. The real correction’s cosine advantage was only `5.960464477539063e-08`, inside the tolerance. The archived experiments and scores remain as reported above. All 20 tests passed and all six key commitments and 36 deliveries were rechecked from disk. [Final command output](verification/liat-final-execution.txt)
 
+## 9. Independent synthetic judge benchmark
+
+The AI Judge Reliability Lab evaluates the same two scoring rules on 36 independently checkable submissions across four fictional records. The labels were committed before measurement. The new synthetic results are separate from the original game and the historical copy replay. [Frozen labels](judge-lab/fixtures.csv) · [Lab method and findings](judge-lab/README.md)
+
+Both judges matched claims with **94.4% accuracy**, with two false matches and no missed gold claims. Among 32 gold accusations, correction accuracy improved from **25.0%** to **37.5%**. False acceptance went from 24/24 to 19/24 as v2 blocked full credit for all four exact copies and one wrong number. V2 rejected one correct paraphrase and still accepted all test cases with wrong dates, names, negation and reversed causation. Four underlying records and deliberately small categories limit generalization. [Measured CSV](judge-lab/metrics.csv) · [Clean replay](judge-lab/verification.txt)
+
 ## Remember the four principles
 * **A model is a statistical guesser**: the agents "know" the same famous facts, so famous fakes are easy and the key's own truth can be wrong (the pilot).
 * **10% build, 90% check**: tests (9), an independent re-check, the audit and the stress test are most of this repository.
